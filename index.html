@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaSave - Instagram Video Downloader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fab fa-instagram"></i>
+                <h1>InstaSave</h1>
+            </div>
+            <p class="tagline">Download any Instagram video in seconds</p>
+        </header>
+
+        <!-- Main Download Card -->
+        <div class="download-card">
+            <div class="input-group">
+                <i class="fas fa-link input-icon"></i>
+                <input 
+                    type="url" 
+                    id="videoUrl" 
+                    placeholder="Paste Instagram video URL here..."
+                    value="https://www.instagram.com/p/CxGxLxMoy6V/"
+                >
+                <button id="fetchBtn" onclick="startFetching()">
+                    <i class="fas fa-download"></i>
+                    Get Video
+                </button>
+            </div>
+
+            <!-- URL Examples -->
+            <div class="url-examples">
+                <span>Examples:</span>
+                <button class="example-btn" onclick="setExample('reel')">Reel</button>
+                <button class="example-btn" onclick="setExample('post')">Post</button>
+                <button class="example-btn" onclick="setExample('igtv')">IGTV</button>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div id="progressSection" class="progress-section" style="display: none;">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="progressText">Initializing download...</p>
+        </div>
+
+        <!-- Video Result Section -->
+        <div id="resultSection" class="result-section" style="display: none;">
+            <div class="video-container">
+                <video id="downloadedVideo" controls>
+                    <source id="videoSource" src="" type="video/mp4">
+                </video>
+                
+                <!-- Video Info Overlay -->
+                <div class="video-info-overlay">
+                    <div class="video-stats">
+                        <span id="videoDuration">00:00</span>
+                        <span id="videoQuality">HD</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="downloadVideo()" class="btn-primary">
+                    <i class="fas fa-save"></i>
+                    Save to Device
+                </button>
+                <button onclick="showFloatingPlayer()" class="btn-secondary">
+                    <i class="fas fa-window-restore"></i>
+                    Float Player
+                </button>
+                <button onclick="copyVideoUrl()" class="btn-outline">
+                    <i class="fas fa-copy"></i>
+                    Copy URL
+                </button>
+                <button onclick="enterPip()" class="btn-outline pip-btn">
+                    <i class="fas fa-window-maximize"></i>
+                    PiP
+                </button>
+            </div>
+        </div>
+
+        <!-- Error Section -->
+        <div id="errorSection" class="error-section" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i>
+            <p id="errorMessage"></p>
+            <button onclick="retryDownload()" class="btn-retry">
+                <i class="fas fa-redo"></i>
+                Try Again
+            </button>
+        </div>
+
+        <!-- Recent Downloads -->
+        <div class="recent-section">
+            <h3><i class="fas fa-history"></i> Recent Downloads</h3>
+            <div id="recentList" class="recent-grid"></div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="how-it-works">
+            <h3>How It Works</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-paste"></i>
+                    <p>Paste Instagram URL</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-cog"></i>
+                    <p>Algorithm extracts video</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-download"></i>
+                    <p>Download or float player</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Video Player -->
+    <div id="floatingPlayer" class="floating-player" style="display: none;">
+        <div class="player-header">
+            <span><i class="fab fa-instagram"></i> InstaSave Player</span>
+            <div class="player-controls">
+                <button onclick="minimizePlayer()"><i class="fas fa-window-minimize"></i></button>
+                <button onclick="closePlayer()"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="player-body">
+            <video id="floatingVideo" controls>
+                <source id="floatingSource" src="">
+            </video>
+        </div>
+        <div class="player-footer">
+            <div class="player-timeline" onclick="seekVideo(event)">
+                <div id="timelineFill" class="timeline-fill"></div>
+            </div>
+            <div class="player-actions">
+                <button onclick="togglePlay()"><i id="playIcon" class="fas fa-pause"></i></button>
+                <button onclick="toggleMute()"><i id="muteIcon" class="fas fa-volume-up"></i></button>
+                <span id="timeDisplay">0:00 / 0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimized Player -->
+    <div id="minimizedPlayer" class="minimized-player" style="display: none;" onclick="maximizePlayer()">
+        <i class="fab fa-instagram"></i>
+        <span>Video playing...</span>
+        <div class="mini-progress"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #405DE6;
+    --secondary: #5851DB;
+    --accent: #833AB4;
+    --gradient: linear-gradient(135deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+    --dark: #0A0A0A;
+    --light: #FFFFFF;
+    --gray: #F5F5F5;
+    --shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, rgba(102,126,234,0.12) 0%, rgba(118,75,162,0.10) 100%), #f6f7fb;
+    min-height: 100vh;
+    color: #1f2937;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    margin-bottom: 50px;
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.logo i {
+    font-size: 3em;
+    animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.logo h1 {
+    font-size: 3em;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.tagline {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+/* Download Card */
+.download-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 20px;
+    color: #999;
+    font-size: 1.2em;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 18px 18px 18px 50px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(64,93,230,0.1);
+}
+
+/* Accessibility: visible focus states */
+.input-group input:focus-visible,
+.input-group button:focus-visible,
+.action-buttons button:focus-visible,
+.example-btn:focus-visible {
+    outline: 3px solid rgba(64,93,230,0.18);
+    outline-offset: 3px;
+}
+
+.input-group input::placeholder {
+    color: #9aa3b2;
+    opacity: 1;
+}
+
+.input-group button {
+    padding: 18px 35px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.input-group button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.input-group button:hover::before {
+    left: 100%;
+}
+
+.input-group button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* URL Examples */
+.url-examples {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.url-examples span {
+    color: #666;
+    font-size: 14px;
+}
+
+.example-btn {
+    padding: 8px 16px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.example-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Progress Section */
+.progress-section {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient);
+    width: 0%;
+    transition: width 0.3s;
+}
+
+/* Result Section */
+.result-section {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.video-container {
+    position: relative;
+    background: #000;
+    aspect-ratio: 9/16;
+    max-height: 600px;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-info-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.video-stats span {
+    background: rgba(0,0,0,0.6);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background: #f8f8f8;
+}
+
+.action-buttons button {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* PiP button specifics (smaller icon spacing) */
+.action-buttons .pip-btn {
+    font-size: 14px;
+}
+
+/* adjust layout for extra button on small screens */
+@media (max-width: 768px) {
+    .action-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Improve button focus and keyboard visibility */
+.action-buttons button:focus {
+    box-shadow: 0 6px 18px rgba(64,93,230,0.12);
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: white;
+}
+
+.btn-secondary {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Error Section */
+.error-section {
+    background: #ffebee;
+    border-left: 5px solid #f44336;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.error-section i {
+    font-size: 3em;
+    color: #f44336;
+    margin-bottom: 15px;
+}
+
+.btn-retry {
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.btn-retry:hover {
+    background: #d32f2f;
+}
+
+/* Recent Downloads */
+.recent-section {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+.recent-section h3 {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.recent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.recent-item {
+    background: #f8f8f8;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.recent-item:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+}
+
+.recent-item img {
+    width: 100%;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+}
+
+.recent-item-info {
+    padding: 10px;
+    font-size: 12px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+}
+
+.recent-item:hover .recent-item-info {
+    transform: translateY(0);
+}
+
+/* How It Works */
+.how-it-works {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+}
+
+.how-it-works h3 {
+    margin-bottom: 30px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.step {
+    position: relative;
+    padding: 20px;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    background: var(--gradient);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.step i {
+    font-size: 2.5em;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+/* Floating Player */
+.floating-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    z-index: 1000;
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.player-header {
+    background: var(--gradient);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-controls button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.player-controls button:hover {
+    opacity: 1;
+}
+
+.player-body {
+    background: #000;
+    aspect-ratio: 9/16;
+}
+
+.player-body video {
+    width: 100%;
+    height: 100%;
+}
+
+.player-footer {
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 0 0 12px 12px;
+}
+
+.player-timeline {
+    height: 4px;
+    background: #ddd;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.timeline-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 2px;
+    width: 0%;
+}
+
+.player-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.player-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.player-actions button:hover {
+    color: var(--primary);
+}
+
+#timeDisplay {
+    font-size: 12px;
+    color: #666;
+    margin-left: auto;
+}
+
+/* Minimized Player */
+.minimized-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--gradient);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 999;
+    animation: slideIn 0.3s;
+}
+
+.mini-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(255,255,255,0.5);
+    width: 0%;
+    border-radius: 0 0 0 30px;
+}
+
+.minimized-player:hover {
+    transform: scale(1.05);
+}
+
+/* Loading Spinner */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group button {
+        width: 100%;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .floating-player {
+        width: 90%;
+        left: 5%;
+        right: 5%;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .logo h1 {
+        font-size: 2em;
+    }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+    .download-card,
+    .result-section,
+    .recent-section,
+    .how-it-works,
+    .floating-player {
+        background: #1a1a1a;
+        color: #fff;
+    }
+
+    .input-group input {
+        background: #2d2d2d;
+        border-color: #3d3d3d;
+        color: #fff;
+    }
+
+    .url-examples span {
+        color: #999;
+    }
+
+    .example-btn {
+        background: #2d2d2d;
+        color: #fff;
+    }
+
+    .player-footer {
+        background: #1a1a1a;
+    }
+
+    #timeDisplay {
+        color: #999;
+    }
+}
